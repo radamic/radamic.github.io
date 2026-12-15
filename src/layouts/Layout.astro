@@ -1,14 +1,18 @@
 ---
 import "../styles/global.css";
+import fontUrl from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 
 interface Props {
   title?: string;
   description?: string;
+  /** keep the page out of search indexes (error pages) */
+  noindex?: boolean;
 }
 
 const {
   title = "radamic // elite red team operations",
   description = "radamic delivers elite red team operations, adversary emulation, exploit development, and offensive security research.",
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://radamic.com");
@@ -45,14 +49,15 @@ const orgSchema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- security policy (meta-enforceable subset; frame-ancestors/HSTS need real HTTP headers). -->
-    <!-- font-src includes data: because the build inlines a small JetBrains Mono unicode-range subset as a data: woff2. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <!-- no inline styles and no data: fonts are shipped, so neither is allowed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="generator" content={Astro.generator} />
+    <!-- the one font the page uses, fetched alongside the stylesheet instead of after it -->
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="radamic" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />

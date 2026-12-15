@@ -7,12 +7,12 @@ const roe = [
   "we will decline, pause, or terminate any work that becomes unlawful or falls outside the agreed rules of engagement.",
 ];
 
-// Fields marked [ complete ] must be filled with the real legal facts before launch.
+// Only real facts are published. Still to add, with their real values: "legal
+// entity" (registered company name), "jurisdiction" (country of registration) and
+// "accreditations". Never commit a placeholder: the build fails on an unfilled
+// "[ complete ... ]" field (scripts/check-dist.mjs).
 const facts = [
-  { k: "legal entity", v: "[ complete: registered company name ]" },
-  { k: "jurisdiction", v: "[ complete: country of registration ]" },
   { k: "liability", v: "professional indemnity cover - evidence on request" },
-  { k: "accreditations", v: "[ complete: CREST / OSCP / OSCE / etc. ]" },
   { k: "methodology", v: "MITRE ATT&CK / PTES / OSSTMM / TIBER-EU / CBEST aligned" },
   { k: "data handling", v: "encrypted, minimized, destroyed on schedule" },
 ];
