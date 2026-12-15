@@ -1,5 +1,15 @@
-@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
+
+/* JetBrains Mono, latin subset only: the copy is English, and the fontsource
+   index would also ship four more subsets (one inlined as a data: URL). The
+   same file is preloaded in Layout.astro, so keep the two paths in step. */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
 
 @theme {
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Fira Code",

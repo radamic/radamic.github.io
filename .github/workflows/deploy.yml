@@ -3,15 +3,19 @@ name: deploy
 on:
   push:
     branches: [main]
+  # Build every pull request (a dependency update, for one) before it is merged.
+  # A pull request run never uploads or deploys: see the two `if:` lines below.
+  pull_request:
   workflow_dispatch:
 
+# Default for every job: read the repository, nothing else. The build job runs
+# npm dependency code, so it must not hold the Pages or the OIDC permission.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One group per ref, so a pull request run cannot cancel a deploy of main.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,10 +25,13 @@ jobs:
       ASTRO_TELEMETRY_DISABLED: "1"
     steps:
       - name: checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          # do not leave the job token on the runner for the build step
+          persist-credentials: false
 
       - name: setup node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -32,21 +39,34 @@ jobs:
       - name: install dependencies
         run: npm ci --ignore-scripts
 
+      - name: test the build gate
+        run: npm test
+
       - name: build
         run: npm run build
 
       - name: upload pages artifact
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
+        if: github.event_name != 'pull_request'
+        # v5 pins its own nested upload-artifact by SHA (v3 called it by tag).
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
           path: ./dist
+          # since v4 dotfiles are left out by default; .well-known/ must be published
+          include-hidden-files: true
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    # Only this job publishes. It runs no repository or dependency code. The
+    # github-pages environment also refuses any branch other than main.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: deploy to github pages
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
