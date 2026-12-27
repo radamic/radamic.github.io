@@ -189,6 +189,12 @@ This is a public site for a security company; the repo is treated accordingly.
 - **Dependencies:** keep the surface minimal. Review `npm audit` on dependency
   bumps; Dependabot opens grouped weekly updates for npm and for the pinned
   GitHub Actions (`.github/dependabot.yml`).
+- **Overrides:** `package.json` forces `css-select` 7, `css-what` 8.1 or later
+  and `domutils` 4.1 or later. They reach this repo only through `svgo`, which
+  Astro installs and this build never runs, and `svgo` 4.1.0 still asks for the
+  versions with open advisories. Remove the three overrides once `svgo` asks
+  for the patched versions itself (`npm view svgo dependencies`), then check
+  that `npm audit` stays clean.
 - **Disclosure:** security contact and policy are published at
   `/.well-known/security.txt` (`security@radamic.com`). No PGP key is published
   yet. When the key exists, add it as `public/pgp.txt`, add the `Encryption:`
