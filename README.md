@@ -90,8 +90,9 @@ scripts/check-dist.mjs         build gate: no placeholder, no script, nothing lo
 scripts/check-dist.test.mjs    fixture tests of that gate (`npm test`)
 src/
   layouts/Layout.astro         page shell: head, meta/OG tags, JSON-LD, fonts
-  components/                  hero, about, capabilities, work, trust, contact, header, footer
-  pages/index.astro            single-page composition
+  components/                  hero, about, capabilities, work, trust, contact, header, footer, holding
+  pages/index.astro            single-page composition, or the holding page
+  site.ts                      the holding page switch
   styles/global.css            Tailwind v4 entry + theme tokens
 tsconfig.json                  extends astro/tsconfigs/strict
 ```
@@ -112,6 +113,13 @@ renders it:
 Theme colors, fonts, and the terminal aesthetic are centralized as CSS custom
 properties in `src/styles/global.css` (`@theme` block). Change tokens there
 rather than hard-coding colors in components.
+
+**Holding page:** `src/site.ts` holds one switch, `HOLDING`. While it is `true`
+the site shows a single "under construction" page (`src/components/Holding.astro`)
+in the same shell, type and colours, with the contact address and the link to
+`security.txt`. Set it to `false` to show the full site again. The sections stay
+in the repo and are still type-checked while the holding page is up, and the
+404 page, `security.txt`, `robots.txt` and the sitemap are served either way.
 
 ## Build & deployment
 

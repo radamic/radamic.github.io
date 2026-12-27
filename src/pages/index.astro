@@ -8,17 +8,30 @@ import Work from "../components/Work.astro";
 import Trust from "../components/Trust.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+import Holding from "../components/Holding.astro";
+import { HOLDING } from "../site";
 ---
 
-<Layout>
-  <Header />
-  <main id="main" tabindex="-1">
-    <Hero />
-    <About />
-    <Capabilities />
-    <Work />
-    <Trust />
-    <Contact />
-  </main>
-  <Footer />
-</Layout>
+{
+  HOLDING ? (
+    <Layout>
+      <div class="min-h-screen flex flex-col">
+        <Holding />
+        <Footer />
+      </div>
+    </Layout>
+  ) : (
+    <Layout>
+      <Header />
+      <main id="main" tabindex="-1">
+        <Hero />
+        <About />
+        <Capabilities />
+        <Work />
+        <Trust />
+        <Contact />
+      </main>
+      <Footer />
+    </Layout>
+  )
+}
