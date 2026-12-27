@@ -1,0 +1,40 @@
+---
+// The holding page: shown in place of the sections while src/site.ts has
+// HOLDING set to true. Same shell, type and colours as the full site.
+import banner from "./radamic.txt?raw";
+---
+
+<main id="main" tabindex="-1" class="flex-1 grid-bg flex items-center border-b border-[var(--color-border)]">
+  <div class="max-w-6xl mx-auto px-6 py-20 sm:py-28 w-full">
+    <div class="inline-flex items-center gap-2 mb-12 text-sm">
+      <span class="text-[var(--color-accent)] font-bold tracking-widest">~/radamic</span>
+      <span class="text-[var(--color-fg-dim)]">$</span>
+    </div>
+
+    <pre class="ascii text-[var(--color-accent)] text-[0.6rem] sm:text-xs leading-none overflow-x-auto overflow-y-hidden select-none mb-10" aria-hidden="true">{banner}</pre>
+
+    <div class="text-[var(--color-fg-dim)] text-xs sm:text-sm mb-4 tracking-wider uppercase">
+      // status
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-bold mb-8 leading-tight">
+      <span class="text-[var(--color-fg)]">under construction.</span><br />
+      <span class="text-[var(--color-accent)] cursor">back soon.</span>
+    </h1>
+
+    <pre class="text-xs sm:text-sm text-[var(--color-fg-dim)] mb-10 leading-relaxed overflow-x-auto"><span class="text-[var(--color-accent)]">$</span> cat ./status
+site: being reworked
+mail: open</pre>
+
+    <a
+      href="mailto:contact@radamic.com"
+      class="inline-block border border-[var(--color-accent)] text-[var(--color-accent)] px-6 py-3 hover:bg-[var(--color-accent)] hover:text-[var(--color-bg)] transition text-sm"
+    >
+      contact@radamic.com
+    </a>
+
+    <div class="mt-10 text-xs text-[var(--color-fg-dim)]">
+      <span class="text-[var(--color-accent)]">security:</span>{" "}security contact and policy at{" "}<a href="/.well-known/security.txt" class="underline decoration-dotted hover:text-[var(--color-fg)] transition">/.well-known/security.txt</a>
+    </div>
+  </div>
+</main>
