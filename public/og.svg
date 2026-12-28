@@ -15,7 +15,7 @@
   <rect x="16" y="16" width="1168" height="598" fill="none" stroke="#2a2f3a" stroke-width="1"/>
 
   <g font-family="JetBrainsMono Nerd Font Mono, monospace">
-    <text x="80" y="150" fill="#9099a8" font-size="26" font-weight="400" letter-spacing="4">// elite red team operations</text>
+    <text x="80" y="150" fill="#9099a8" font-size="26" font-weight="400" letter-spacing="4">// red team engagements and penetration testing</text>
 
     <text x="76" y="330" fill="#cc757c" font-size="150" font-weight="700" letter-spacing="-2">radamic</text>
     <rect x="820" y="292" width="46" height="14" fill="#cc757c"/>
