@@ -94,7 +94,7 @@ src/
   pages/index.astro            single-page composition, or the holding page
   site.ts                      the holding page switch
   styles/global.css            Tailwind v4 entry + theme tokens
-tsconfig.json                  extends astro/tsconfigs/strict
+tsconfig.json                  extends astro/tsconfigs/strict, registers the .astro content mapper
 ```
 
 ## Editing content
@@ -211,7 +211,11 @@ This is a public site for a security company; the repo is treated accordingly.
 - **Style with theme tokens.** Reference the CSS custom properties defined in
   `global.css` rather than literal hex values in markup.
 - **TypeScript strict** is enabled via `astro/tsconfigs/strict`; keep the build
-  type-clean.
+  type-clean. `npm run build` checks types with the TypeScript 7 compiler:
+  `astro sync` writes the generated types, then `tsc --noEmit --runExternalCode`
+  checks `.ts`, `.mjs` and `.astro` files. The `.astro` files are read through
+  `@astrojs/ts-content-mapper`, registered under `contentMappers` in
+  `tsconfig.json`; the flag is the compiler's opt-in for running that package.
 - **Accessibility is a gate, not a nicety** - semantic landmarks, focus states,
   and WCAG AA contrast (see [Quality gates](#quality-gates)).
 
